@@ -1,5 +1,5 @@
 def index():
-    with open("test.txt", "r") as f:
+    with open("data.txt", "r") as f:
         ranges_input = f.read().splitlines()
     
     final_row = ranges_input[-1]          # last line as string
@@ -25,30 +25,37 @@ def index():
         if idx < len(col_starts) - 1:
             finish_col = col_starts[idx + 1] - 1
         else:
-            finish_col = len(final_row) 
+            finish_col = len(final_row) -1
         col_ranges.append((start_col, finish_col))
 
 
-    all_cols = []
+    all_problems = []
 
     for (start_col, finish_col) in col_ranges:
         column_values = []
 
-        for row in ranges_input[:-1]:
-            slice_values = row[start_col : finish_col+1]
-            digits = "".join(ch for ch in slice_values if ch.isdigit())
-            if digits:
-                column_values.append(int(digits))
-                print(column_values)
-            else: 
-                column_values.append(None)
-        all_cols.append(column_values)
-    print("col values: ", all_cols)
+        for col_index in range(finish_col, start_col -1, -1):
+            digits_in_col = []
+
+            for row in ranges_input[:-1]:
+                ch = row[col_index]
+
+                if ch.isdigit():
+                    digits_in_col.append(ch)
+            
+            if digits_in_col:
+                number = int("".join(digits_in_col))
+                column_values.append(number)
+
+        all_problems.append(column_values)              
+                
+                
+    print("col values: ", all_problems)
 
     all_final_sums = []
 
-    for final_index in range(len(all_cols)):
-        col_number_val = all_cols[final_index]
+    for final_index in range(len(all_problems)):
+        col_number_val = all_problems[final_index]
         operator = operators[final_index]
 
         if operator == '*':
